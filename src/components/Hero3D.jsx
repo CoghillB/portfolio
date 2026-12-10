@@ -43,7 +43,7 @@ export default function Hero3D() {
   const reduce =
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const color = theme === 'light' ? '#5a7a00' : '#c6ff00'
+  const color = theme === 'light' ? '#8c6326' : '#d8b888'
 
   return (
     <Canvas

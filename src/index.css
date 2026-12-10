@@ -5,92 +5,102 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ----------------------------------------------------------------------------
-   Design tokens: "Acid Editorial — Sleek Facelift"
-   Jet black canvas, warm bone ink, high-voltage acid-lime accent, crisp
-   engineered corners, tactile neo-editorial motion.
+   Design tokens: "Obsidian & Champagne — Precision Editorial Studio"
+   Deep obsidian canvas, warm alabaster ink, brushed champagne-gold accents,
+   architectural hairline borders, and tactile specular depth.
    Dark values are the defaults; `html.light` overrides the same variables
-   below so every utility adapts cleanly in both themes.
+   below for a warm gallery-paper light mode.
 ---------------------------------------------------------------------------- */
 @theme {
-  --color-base: #0a0a0b;
-  --color-base-2: #111114;
-  --color-surface: #151519;
+  --color-base: #06070a;
+  --color-base-2: #0b0d13;
+  --color-surface: #11141d;
 
-  --color-ink: #ede9e0;
-  --color-ink-soft: #b2aea4;
-  --color-ink-muted: #7c7971;
+  --color-ink: #f5f2eb;
+  --color-ink-soft: #a8adba;
+  --color-ink-muted: #6e7484;
 
-  --color-line: rgba(237, 233, 224, 0.12);
-  --color-line-strong: rgba(237, 233, 224, 0.24);
+  --color-line: rgba(245, 242, 235, 0.085);
+  --color-line-strong: rgba(245, 242, 235, 0.17);
 
   /* Layered tonal surfaces */
-  --color-card: #111114;
-  --color-card-2: #18181d;
-  --color-card-hover: #1e1e24;
+  --color-card: #0c0f15;
+  --color-card-2: #121620;
+  --color-card-hover: #171c29;
 
-  /* Signature acid-lime accent */
-  --color-accent: #c6ff00;
-  --color-accent-2: #d8ff4d;
-  --color-accent-3: #c6ff00;
-  --color-accent-glow: rgba(198, 255, 0, 0.22);
+  /* Signature brushed champagne accent */
+  --color-accent: #dfc194;
+  --color-accent-2: #ebd4b0;
+  --color-accent-3: #d8b888;
+  --color-accent-glow: rgba(216, 184, 136, 0.22);
 
-  --font-sans: "Archivo", system-ui, -apple-system, sans-serif;
-  --font-display: "Bricolage Grotesque", "Archivo", system-ui, sans-serif;
-  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-display: "Sora", "Manrope", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Crisp engineered corners — sleek and sharp, never bloated pills */
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --radius-xl: 10px;
-  --radius-2xl: 12px;
-  --radius-3xl: 16px;
+  /* Refined modern geometry */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 22px;
+  --radius-3xl: 28px;
 }
 
 :root {
-  --grid-line: rgba(237, 233, 224, 0.045);
-  --glass-bg: rgba(10, 10, 11, 0.86);
-  --ambient-top: rgba(198, 255, 0, 0.065);
-  --ambient-side: rgba(237, 233, 224, 0.025);
-  --stroke-ink: rgba(237, 233, 224, 0.22);
-  --accent-ink: #0a0a0b;
-  --grain-opacity: 0.03;
-  --hard-shadow: rgba(198, 255, 0, 0.9);
+  --grid-line: rgba(245, 242, 235, 0.032);
+  --glass-bg: rgba(6, 7, 10, 0.78);
+  --ambient-top: rgba(216, 184, 136, 0.11);
+  --ambient-side: rgba(130, 152, 210, 0.055);
+  --stroke-ink: rgba(245, 242, 235, 0.16);
+  --accent-ink: #07080b;
+  --accent-soft-bg: rgba(216, 184, 136, 0.1);
+  --accent-border: rgba(216, 184, 136, 0.32);
+  --grain-opacity: 0.026;
+  --card-inset: inset 0 1px 0 rgba(255, 255, 255, 0.055);
+  --card-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.85), 0 8px 24px -14px rgba(0, 0, 0, 0.65);
+  --card-shadow-hover: 0 32px 72px -24px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(216, 184, 136, 0.24);
+  --spotlight-color: rgba(223, 193, 148, 0.085);
 }
 
-/* Light variant: Warm Bone paper with crisp deep chartreuse text & acid fills */
+/* Light variant: Warm Gallery Paper with crisp obsidian ink & deep antique bronze */
 html.light {
   color-scheme: light;
 
-  --color-base: #efeae0;
-  --color-base-2: #e5dfd3;
-  --color-surface: #fbf9f4;
+  --color-base: #f6f4ef;
+  --color-base-2: #edeae2;
+  --color-surface: #ffffff;
 
-  --color-ink: #0d0d0f;
-  --color-ink-soft: #3d3b35;
-  --color-ink-muted: #646158;
+  --color-ink: #0e1015;
+  --color-ink-soft: #4a4f5c;
+  --color-ink-muted: #727785;
 
-  --color-line: rgba(13, 13, 15, 0.13);
-  --color-line-strong: rgba(13, 13, 15, 0.26);
+  --color-line: rgba(14, 16, 21, 0.09);
+  --color-line-strong: rgba(14, 16, 21, 0.18);
 
-  --color-card: #faf8f3;
-  --color-card-2: #f0ece2;
-  --color-card-hover: #e7e2d5;
+  --color-card: #ffffff;
+  --color-card-2: #f2efe8;
+  --color-card-hover: #f9f7f2;
 
-  /* Acid-lime fills carry #0a0a0b jet text; darker forest-chartreuse for text on bone */
-  --color-accent: #c6ff00;
-  --color-accent-2: #b4eb00;
-  --color-accent-3: #3e6b00;
-  --color-accent-glow: rgba(110, 168, 0, 0.2);
+  /* In light mode, primary buttons use rich obsidian or deep bronze for effortless contrast */
+  --color-accent: #14171f;
+  --color-accent-2: #242936;
+  --color-accent-3: #8c6326;
+  --color-accent-glow: rgba(140, 99, 38, 0.18);
 
-  --grid-line: rgba(13, 13, 15, 0.055);
-  --glass-bg: rgba(239, 234, 224, 0.88);
-  --ambient-top: rgba(162, 212, 0, 0.11);
-  --ambient-side: rgba(13, 13, 15, 0.02);
-  --stroke-ink: rgba(13, 13, 15, 0.2);
-  --accent-ink: #0a0a0b;
-  --grain-opacity: 0.022;
-  --hard-shadow: rgba(13, 13, 15, 0.85);
+  --grid-line: rgba(14, 16, 21, 0.045);
+  --glass-bg: rgba(246, 244, 239, 0.82);
+  --ambient-top: rgba(182, 139, 72, 0.12);
+  --ambient-side: rgba(96, 114, 160, 0.05);
+  --stroke-ink: rgba(14, 16, 21, 0.15);
+  --accent-ink: #f8f6f1;
+  --accent-soft-bg: rgba(140, 99, 38, 0.09);
+  --accent-border: rgba(140, 99, 38, 0.3);
+  --grain-opacity: 0.018;
+  --card-inset: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --card-shadow: 0 18px 42px -24px rgba(14, 16, 21, 0.12), 0 4px 12px -6px rgba(14, 16, 21, 0.06);
+  --card-shadow-hover: 0 26px 56px -22px rgba(14, 16, 21, 0.18), 0 0 0 1px rgba(140, 99, 38, 0.28);
+  --spotlight-color: rgba(140, 99, 38, 0.065);
 }
 
 html.dark {
@@ -100,7 +110,7 @@ html.dark {
 /* Base ------------------------------------------------------------------- */
 html {
   background-color: var(--color-base);
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: 6rem;
   scroll-behavior: smooth;
   overflow-x: clip;
 }
@@ -115,19 +125,19 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 ::selection {
-  background: #c6ff00;
-  color: #0a0a0b;
+  background: var(--color-accent-3);
+  color: #06070a;
 }
 
 /* Visible keyboard focus ring */
 :where(a, button, [tabindex]):focus-visible {
   outline: 2px solid var(--color-accent-3);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 /* Custom scrollbar */
@@ -139,10 +149,11 @@ body {
 }
 ::-webkit-scrollbar-thumb {
   background: var(--color-line-strong);
+  border-radius: 999px;
   border: 2px solid var(--color-base);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-accent);
+  background: var(--color-accent-3);
 }
 
 /* Keyframes (compositor-only) -------------------------------------------- */
@@ -156,44 +167,75 @@ body {
 
 /* Reusable utilities ----------------------------------------------------- */
 @layer utilities {
+  .font-editorial {
+    font-family: var(--font-display);
+    font-style: normal;
+    font-weight: inherit;
+    letter-spacing: -0.03em;
+  }
+
   .text-stroke {
-    -webkit-text-stroke: 1.5px var(--stroke-ink);
+    -webkit-text-stroke: 1.25px var(--stroke-ink);
     color: transparent;
   }
 
   .glass {
     background: var(--glass-bg);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
   }
 
-  /* Tactile studio card with crisp lime edge highlight on hover */
+  .accent-tint {
+    background-color: var(--accent-soft-bg);
+    border-color: var(--accent-border);
+  }
+
+  /* Luxury specular surface card */
   .studio-card {
     position: relative;
     isolation: isolate;
+    box-shadow: var(--card-inset), var(--card-shadow);
     transition:
-      border-color 0.25s ease,
-      background-color 0.25s ease,
-      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.25s ease;
-  }
-  .studio-card:hover {
-    border-color: var(--color-line-strong);
+      border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  /* Playful, snappy tactile primary button */
+  @media (hover: hover) {
+    .studio-card:hover {
+      border-color: var(--accent-border);
+      box-shadow: var(--card-inset), var(--card-shadow-hover);
+    }
+  }
+
+  /* Subtle top champagne accent rule for featured cards */
+  .featured-top-line::before {
+    content: "";
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    top: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-accent-3), transparent);
+    pointer-events: none;
+  }
+
+  /* Primary luxury button */
   .btn-accent {
     background-color: var(--color-accent);
     color: var(--accent-ink);
-    border: 1px solid rgba(10, 10, 11, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      0 10px 28px -12px var(--color-accent-glow);
     transition:
-      transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 0.2s ease,
-      box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.25s ease,
+      box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .btn-accent:active {
-    transform: translate(0, 0);
-    box-shadow: 0 0 0 var(--color-ink);
+    transform: translateY(0) scale(0.99);
   }
 
   /* Secondary crisp architectural button */
@@ -201,53 +243,55 @@ body {
     background-color: var(--color-ink);
     color: var(--color-base);
     transition:
-      transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 0.2s ease,
-      color 0.2s ease,
-      box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.25s ease,
+      color 0.25s ease,
+      box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .btn-outline {
     border: 1px solid var(--color-line-strong);
     background-color: var(--color-card);
     color: var(--color-ink);
+    box-shadow: var(--card-inset);
     transition:
-      transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 0.2s ease,
-      background-color 0.2s ease,
-      box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.25s ease,
+      background-color 0.25s ease,
+      box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   @media (hover: hover) {
     .btn-accent:hover {
       background-color: var(--color-accent-2);
-      transform: translate(-2px, -2px);
-      box-shadow: 4px 4px 0px var(--color-ink);
+      transform: translateY(-1.5px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 18px 36px -12px var(--color-accent-glow);
     }
     .btn-primary:hover {
       background-color: var(--color-accent);
       color: var(--accent-ink);
-      transform: translate(-2px, -2px);
-      box-shadow: 4px 4px 0px var(--color-ink);
+      transform: translateY(-1.5px);
     }
     .btn-outline:hover {
-      border-color: var(--color-ink);
+      border-color: var(--accent-border);
       background-color: var(--color-card-hover);
-      transform: translate(-2px, -2px);
-      box-shadow: 4px 4px 0px var(--hard-shadow);
+      transform: translateY(-1.5px);
     }
   }
 
-  /* Subtle top glow + blueprint grid + fine tactile grain */
+  /* Cinematic top atelier light + architectural grid + subtle grain */
   .studio-light {
     background:
-      radial-gradient(ellipse 65% 42% at 50% -10%, var(--ambient-top), transparent 70%),
-      radial-gradient(ellipse 45% 40% at 90% 10%, var(--ambient-side), transparent 65%);
+      radial-gradient(ellipse 68% 46% at 50% -14%, var(--ambient-top), transparent 72%),
+      radial-gradient(ellipse 42% 38% at 88% 12%, var(--ambient-side), transparent 68%),
+      radial-gradient(ellipse 38% 36% at 12% 28%, var(--ambient-side), transparent 70%);
   }
 
   .studio-grain {
     opacity: var(--grain-opacity);
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     background-size: 180px 180px;
   }
 
@@ -255,7 +299,7 @@ body {
     background-image:
       linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
       linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-    background-size: 64px 64px;
+    background-size: 72px 72px;
   }
 
   .tabular-nums {

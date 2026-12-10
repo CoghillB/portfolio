@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { EyebrowPill } from '../Reveal'
 import { PORTFOLIO_ROUTE } from '../../routes'
 import {
   ENQUIRY_RETENTION_MONTHS,
@@ -16,7 +17,7 @@ const OPEN_QUESTIONS_URL = 'https://github.com/CoghillB/portfolio/blob/main/lega
 const Heading = ({ id, children }) => (
   <h2
     id={id}
-    className="mt-14 font-display text-2xl font-extrabold tracking-[-0.025em] text-ink sm:text-3xl"
+    className="mt-14 font-display text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl"
   >
     {children}
   </h2>
@@ -27,14 +28,12 @@ const P = ({ children }) => (
 )
 
 export const Privacy = () => (
-  <section id="privacy" className="relative px-4 pt-24 pb-16 sm:px-6 sm:pt-36 sm:pb-24">
+  <section id="privacy" className="relative px-4 pt-28 pb-20 sm:px-6 sm:pt-38 sm:pb-28">
     <div className="mx-auto max-w-3xl">
       <div className="mb-10 border-b border-line pb-8 sm:mb-12 sm:pb-10">
-        <span className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-accent-3">
-          Privacy
-        </span>
-        <h1 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-ink sm:text-5xl">
-          Privacy policy.
+        <EyebrowPill>Privacy</EyebrowPill>
+        <h1 className="mt-4 font-display text-3xl font-bold tracking-[-0.035em] text-ink sm:text-5xl">
+          Privacy <span className="text-accent-3">policy.</span>
         </h1>
         <p className="mt-4 text-[16px] leading-relaxed text-ink-soft sm:text-lg">
           What this site collects, why, who else ends up holding it, and how to get it corrected or
@@ -57,14 +56,14 @@ export const Privacy = () => (
           PIPA requires a business to designate one person as responsible for how it handles personal
           information, and to publish how to reach them. For Coghilldev that is:
         </P>
-        <div className="mt-5 rounded-xl border border-line bg-card p-5 sm:p-6">
+        <div className="studio-card mt-5 rounded-2xl border border-line bg-card p-5 sm:p-6">
           <p className="text-sm font-bold text-ink">{privacyOfficer.name}</p>
           <p className="mt-0.5 text-sm text-ink-muted">
             {privacyOfficer.title}, Coghilldev — Kelowna, BC
           </p>
           <a
             href={`mailto:${privacyOfficer.email}`}
-            className="mt-3 inline-block break-all font-mono text-xs font-bold text-accent-3 hover:underline"
+            className="mt-3 inline-block break-all font-mono text-xs font-semibold text-accent-3 hover:underline"
           >
             {privacyOfficer.email}
           </a>
@@ -126,23 +125,23 @@ export const Privacy = () => (
         </P>
         <ul className="mt-6 space-y-4">
           {thirdParties.map((party) => (
-            <li key={party.name} className="rounded-xl border border-line bg-card p-6">
+            <li key={party.name} className="studio-card rounded-2xl border border-line bg-card p-6">
               <p className="font-bold text-ink">{party.name}</p>
               <dl className="mt-3 space-y-2.5 text-sm">
                 <div>
-                  <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-ink-muted">
+                  <dt className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-ink-muted">
                     Receives
                   </dt>
                   <dd className="mt-0.5 text-ink-soft">{party.receives}</dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-ink-muted">
+                  <dt className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-ink-muted">
                     Why
                   </dt>
                   <dd className="mt-0.5 text-ink-soft">{party.why}</dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-ink-muted">
+                  <dt className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-ink-muted">
                     Hosted
                   </dt>
                   <dd className="mt-0.5 text-ink-soft">{party.where}</dd>
@@ -186,7 +185,7 @@ export const Privacy = () => (
             'to delete it',
           ].map((item) => (
             <li key={item} className="flex gap-3 text-[15px] leading-relaxed">
-              <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 bg-accent-3" />
+              <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-3" />
               <span>{item}</span>
             </li>
           ))}

@@ -4,6 +4,7 @@ import emailjs from 'emailjs-com'
 import { Mail, Send, Check, AlertCircle, Copy, ArrowUpRight } from 'lucide-react'
 import { Github, Linkedin } from '../BrandIcons'
 import Reveal, { SectionHeading } from '../Reveal'
+import SpotlightCard from '../fx/SpotlightCard'
 import { profile } from '../../data/content'
 import { ENQUIRY_RETENTION_MONTHS } from '../../data/legal'
 import { PRIVACY_ROUTE } from '../../routes'
@@ -101,7 +102,7 @@ export const Contact = () => {
   }
 
   return (
-    <section id="contact" className="relative px-4 py-16 sm:px-6 sm:py-32">
+    <section id="contact" className="relative border-t border-line px-4 py-20 sm:px-6 sm:py-32">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           eyebrow="Contact"
@@ -110,20 +111,20 @@ export const Contact = () => {
           kicker="Tell me what you're building and I'll get back to you as soon as I can."
         />
 
-        <div className="grid gap-6 sm:gap-8 lg:grid-cols-[0.95fr_1.15fr] lg:items-start">
+        <div className="grid gap-6 sm:gap-8 lg:grid-cols-[0.92fr_1.18fr] lg:items-start">
           {/* Direct channels */}
-          <div className="flex min-w-0 flex-col gap-3">
+          <div className="flex min-w-0 flex-col gap-3.5">
             <Reveal>
-              <div className="studio-card flex items-center justify-between gap-2.5 rounded-xl border border-line bg-card p-4 sm:gap-3 sm:p-5">
+              <SpotlightCard className="flex items-center justify-between gap-2.5 rounded-2xl border border-line bg-card p-4 sm:gap-3 sm:p-5">
                 <a
                   href={`mailto:${profile.email}`}
-                  className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4"
+                  className="flex min-w-0 flex-1 items-center gap-3.5"
                 >
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-accent text-[#0a0a0b] sm:h-11 sm:w-11">
+                  <span className="accent-tint grid h-11 w-11 shrink-0 place-items-center rounded-xl border text-accent-3">
                     <Mail size={17} />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-ink-muted">
+                    <span className="block font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-ink-muted">
                       Email
                     </span>
                     <span className="mt-0.5 block truncate text-[13px] font-semibold text-ink sm:text-sm">
@@ -135,7 +136,7 @@ export const Contact = () => {
                   type="button"
                   onClick={copyEmail}
                   aria-label="Copy email address"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-line-strong bg-card-2 px-2.5 py-1.5 font-mono text-[11px] font-bold text-ink-soft transition-colors hover:border-accent-3 hover:text-ink sm:px-3"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line-strong bg-card-2 px-3 py-1.5 font-mono text-[11px] font-medium text-ink-soft transition-colors hover:border-accent-3 hover:text-ink"
                 >
                   {copied ? (
                     <>
@@ -149,7 +150,7 @@ export const Contact = () => {
                     </>
                   )}
                 </button>
-              </div>
+              </SpotlightCard>
             </Reveal>
 
             <Reveal delay={0.06}>
@@ -157,14 +158,14 @@ export const Contact = () => {
                 href={profile.socials.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="studio-card group flex items-center justify-between gap-3 rounded-xl border border-line bg-card p-4 transition-all hover:-translate-y-0.5 hover:bg-card-hover sm:gap-4 sm:p-5"
+                className="studio-card group flex items-center justify-between gap-3 rounded-2xl border border-line bg-card p-4 transition-all hover:-translate-y-0.5 hover:bg-card-hover sm:gap-4 sm:p-5"
               >
-                <span className="flex min-w-0 items-center gap-3 sm:gap-4">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md border border-line bg-card-2 text-ink sm:h-11 sm:w-11">
+                <span className="flex min-w-0 items-center gap-3.5">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-line bg-card-2 text-ink">
                     <Linkedin size={17} />
                   </span>
                   <span className="min-w-0">
-                    <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-ink-muted">
+                    <span className="block font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-ink-muted">
                       LinkedIn
                     </span>
                     <span className="mt-0.5 block truncate text-sm font-semibold text-ink">
@@ -184,14 +185,14 @@ export const Contact = () => {
                 href={profile.socials.github}
                 target="_blank"
                 rel="noreferrer"
-                className="studio-card group flex items-center justify-between gap-3 rounded-xl border border-line bg-card p-4 transition-all hover:-translate-y-0.5 hover:bg-card-hover sm:gap-4 sm:p-5"
+                className="studio-card group flex items-center justify-between gap-3 rounded-2xl border border-line bg-card p-4 transition-all hover:-translate-y-0.5 hover:bg-card-hover sm:gap-4 sm:p-5"
               >
-                <span className="flex min-w-0 items-center gap-3 sm:gap-4">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md border border-line bg-card-2 text-ink sm:h-11 sm:w-11">
+                <span className="flex min-w-0 items-center gap-3.5">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-line bg-card-2 text-ink">
                     <Github size={17} />
                   </span>
                   <span className="min-w-0">
-                    <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-ink-muted">
+                    <span className="block font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-ink-muted">
                       GitHub
                     </span>
                     <span className="mt-0.5 block truncate text-sm font-semibold text-ink">@CoghillB</span>
@@ -205,11 +206,11 @@ export const Contact = () => {
             </Reveal>
 
             <Reveal delay={0.16}>
-              <div className="mt-1 rounded-xl border border-line bg-card/60 p-4 sm:p-5">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-accent-3">
+              <div className="mt-1 rounded-2xl border border-line bg-card/65 p-5 sm:p-6">
+                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-accent-3">
                   Location &amp; Response
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                <p className="mt-2.5 text-sm leading-relaxed text-ink-soft">
                   Based in <span className="font-semibold text-ink">Kelowna, BC</span> (Pacific
                   Time). Every message reaches me directly and gets a reply within one business day.
                 </p>
@@ -217,12 +218,12 @@ export const Contact = () => {
             </Reveal>
           </div>
 
-          {/* Form */}
+          {/* Studio Form */}
           <Reveal delay={0.08} className="min-w-0">
             <form
               onSubmit={onSubmit}
               noValidate
-              className="rounded-2xl border border-line bg-card p-5 sm:p-9"
+              className="studio-card featured-top-line rounded-2xl border border-line-strong bg-card p-6 sm:p-10"
             >
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field
@@ -260,7 +261,7 @@ export const Contact = () => {
               <div className="mb-1">
                 <label
                   htmlFor="message"
-                  className="mb-2 block font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-ink-soft"
+                  className="mb-2 block font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-ink-soft"
                 >
                   Message
                 </label>
@@ -271,7 +272,7 @@ export const Contact = () => {
                   onChange={update('message')}
                   placeholder="Tell me about your project, timeline, or goals…"
                   aria-invalid={!!errors.message}
-                  className="w-full resize-none rounded-lg border border-line bg-base-2 px-4 py-3 text-base text-ink placeholder:text-ink-muted outline-none transition-colors focus:border-accent-3 focus:ring-2 focus:ring-accent/20 sm:text-sm"
+                  className="w-full resize-none rounded-xl border border-line bg-base-2 px-4 py-3 text-base text-ink placeholder:text-ink-muted outline-none transition-all focus:border-accent-3 focus:ring-2 focus:ring-accent-3/20 sm:text-sm"
                 />
                 {errors.message && (
                   <p role="alert" className="mt-1.5 text-xs text-rose-500 dark:text-rose-400">
@@ -281,7 +282,7 @@ export const Contact = () => {
               </div>
 
               {/* BC PIPA point-of-collection notice — deliberately above the submit button */}
-              <p className="mt-5 rounded-lg border border-line bg-base-2/80 px-4 py-3 text-xs leading-relaxed text-ink-muted">
+              <p className="mt-5 rounded-xl border border-line bg-base-2/75 px-4 py-3.5 text-xs leading-relaxed text-ink-muted">
                 What happens to this: your name, email, phone and message are delivered through
                 EmailJS to my Outlook inbox, and used only to reply to you. Nothing is sold, and
                 there is no mailing list. If it doesn&apos;t turn into work, it&apos;s deleted
@@ -298,7 +299,7 @@ export const Contact = () => {
               <button
                 type="submit"
                 disabled={status === 'sending' || status === 'sent'}
-                className="btn-accent mt-5 inline-flex w-full items-center justify-center gap-2 rounded-md px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-wider disabled:opacity-70"
+                className="btn-accent mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold tracking-tight disabled:opacity-70"
               >
                 {status === 'sent' ? (
                   <>
@@ -316,7 +317,7 @@ export const Contact = () => {
               {status === 'sent' && (
                 <p
                   role="status"
-                  className="mt-3 flex items-center justify-center gap-1.5 text-center text-sm text-emerald-700 dark:text-emerald-400"
+                  className="mt-3.5 flex items-center justify-center gap-1.5 text-center text-sm text-emerald-600 dark:text-emerald-400"
                 >
                   <Check size={15} /> Thanks! I&apos;ll get back to you soon.
                 </p>
@@ -324,7 +325,7 @@ export const Contact = () => {
               {status === 'error' && (
                 <p
                   role="alert"
-                  className="mt-3 flex flex-wrap items-center justify-center gap-1.5 break-words text-center text-sm text-rose-600 dark:text-rose-400"
+                  className="mt-3.5 flex flex-wrap items-center justify-center gap-1.5 break-words text-center text-sm text-rose-600 dark:text-rose-400"
                 >
                   <AlertCircle size={15} className="shrink-0" /> Something went wrong. Email me directly at{' '}
                   <a href={`mailto:${profile.email}`} className="break-all text-accent-3 hover:underline">
@@ -334,7 +335,7 @@ export const Contact = () => {
                 </p>
               )}
               {status !== 'sent' && status !== 'error' && (
-                <p className="mt-3 break-words text-center text-xs text-ink-muted">
+                <p className="mt-3.5 break-words text-center text-xs text-ink-muted">
                   Prefer email? Reach me directly at{' '}
                   <a href={`mailto:${profile.email}`} className="break-all text-accent-3 hover:underline">
                     {profile.email}
@@ -355,7 +356,7 @@ function Field({ id, label, error, optionalLabel, ...props }) {
     <div className="mb-4">
       <label
         htmlFor={id}
-        className="mb-2 flex items-center justify-between font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-ink-soft"
+        className="mb-2 flex items-center justify-between font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-ink-soft"
       >
         <span>{label}</span>
         {optionalLabel && (
@@ -367,7 +368,7 @@ function Field({ id, label, error, optionalLabel, ...props }) {
       <input
         id={id}
         aria-invalid={!!error}
-        className="w-full rounded-lg border border-line bg-base-2 px-4 py-3 text-base text-ink placeholder:text-ink-muted outline-none transition-colors focus:border-accent-3 focus:ring-2 focus:ring-accent/20 sm:text-sm"
+        className="w-full rounded-xl border border-line bg-base-2 px-4 py-3 text-base text-ink placeholder:text-ink-muted outline-none transition-all focus:border-accent-3 focus:ring-2 focus:ring-accent-3/20 sm:text-sm"
         {...props}
       />
       {error && (
