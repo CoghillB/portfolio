@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, Check, Clock, FileText, MapPin, User, X } from 'lucide-react'
-import Reveal, { SectionHeading } from '../Reveal'
+import { ArrowUpRight, Check, Clock, FileText, Globe, MapPin, ShieldCheck, User, X } from 'lucide-react'
+import Reveal, { EyebrowPill, SectionHeading } from '../Reveal'
 import ImageWithSkeleton from '../ImageWithSkeleton'
 import TiltCard from '../fx/TiltCard'
+import SpotlightCard from '../fx/SpotlightCard'
 import { Contact } from './Contact.jsx'
 import {
   ANNUAL_PREPAY_DISCOUNT_PCT,
@@ -69,6 +70,7 @@ const work = [
     title: 'The Daily Edit',
     kind: 'client',
     category: 'Lifestyle Concierge',
+    domain: 'dailyedit.ca',
     img: '/dailyedit.png',
     alt: 'The Daily Edit, a website for a lifestyle concierge in the Tri-Cities',
     body: "A multi-page site for a lifestyle concierge in the Tri-Cities, built from the owner's brand guide and business card. Services and packages are laid out with clear pricing, and the booking and contact forms send each enquiry to the owner's inbox and a spreadsheet. I also set up the hosting and the business's domain email.",
@@ -79,6 +81,7 @@ const work = [
     title: 'Cyan Analytics',
     kind: 'client',
     category: 'Data Analytics · Team',
+    domain: 'cyananalytics.io',
     img: '/cyan-analytics.png',
     alt: 'Cyan Analytics, a marketing site for a data-transparency analytics product',
     body: 'A modern marketing site for a data-transparency analytics product, built with the team in Next.js. Clean, fast, and focused on communicating the platform’s value to a business audience.',
@@ -89,6 +92,7 @@ const work = [
     title: 'M&B Capital',
     kind: 'client',
     category: 'Private Investment Firm',
+    domain: 'mb-capital',
     img: '/mb-capital.png',
     alt: 'M&B Capital, a marketing and investor site for a private investment firm',
     body: 'A refined marketing and investor site for a private investment firm. An elegant, editorial design that walks investors and business owners through their acquire, build, and realize model with clear calls to action.',
@@ -99,6 +103,7 @@ const work = [
     title: 'Factum',
     kind: 'concept',
     category: 'Payment Protection Prototype',
+    domain: 'factum-demo',
     img: '/factum.png',
     alt: 'Factum, a design concept for an escrow-style payment protection platform',
     body: 'A design concept for a payment-protection platform: funds would sit in escrow between a client and the business they hired, releasing only on approval. I built it to show what a trust-heavy product can look like, with a clean, editorial interface for a nervous transaction. It is a working prototype, not a live service, and it processes no real payments.',
@@ -109,6 +114,7 @@ const work = [
     title: 'EdgeFinder',
     kind: 'product',
     category: 'Full-Stack Web & Mobile App',
+    domain: 'edgefinder.ca',
     img: '/edgefinder.png',
     alt: 'EdgeFinder, an AI-powered sports prop betting platform',
     body: 'A product I co-own and built end to end as the sole developer. A full-stack web app for sports prop betting analysis, blending an AI model with trend and weather data to surface prop picks, with user accounts and subscription billing. The same React front end also ships to Android and iOS through Capacitor.',
@@ -119,6 +125,7 @@ const work = [
     title: 'Kerion',
     kind: 'client',
     category: 'Creator Landing Page',
+    domain: 'kerion-youtube',
     img: '/kerion.png',
     alt: 'Kerion, a landing page for a RimWorld YouTube channel',
     body: 'A punchy landing page for a RimWorld YouTube channel, designed to showcase story-driven let’s-plays and challenge series and funnel viewers straight to the videos.',
@@ -174,6 +181,26 @@ const process = [
   },
 ]
 
+function BrowserFrame({ domain, children, className = '' }) {
+  return (
+    <div className={`overflow-hidden rounded-xl border border-line bg-base-2 ${className}`}>
+      <div className="flex items-center justify-between border-b border-line bg-card-2/85 px-3.5 py-2">
+        <div className="flex items-center gap-1.5" aria-hidden="true">
+          <span className="h-2 w-2 rounded-full bg-ink-muted/35" />
+          <span className="h-2 w-2 rounded-full bg-ink-muted/35" />
+          <span className="h-2 w-2 rounded-full bg-ink-muted/35" />
+        </div>
+        <div className="inline-flex max-w-[65%] items-center gap-1.5 rounded-full border border-line bg-base/70 px-2.5 py-0.5 font-mono text-[10px] text-ink-muted">
+          <Globe size={10} className="shrink-0 text-accent-3" />
+          <span className="truncate">{domain}</span>
+        </div>
+        <span className="w-8" aria-hidden="true" />
+      </div>
+      {children}
+    </div>
+  )
+}
+
 function HeroShowcase({ items }) {
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
@@ -182,30 +209,54 @@ function HeroShowcase({ items }) {
     if (paused) return
     const id = setInterval(() => {
       setActive((prev) => (prev + 1) % items.length)
-    }, 4800)
+    }, 5200)
     return () => clearInterval(id)
   }, [paused, items.length])
 
   const current = items[active]
 
   return (
-    <TiltCard max={4}>
+    <TiltCard max={3.5}>
       <div
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
-        className="relative rounded-2xl border border-line-strong bg-card p-2.5 shadow-[4px_4px_0px_var(--color-line)] sm:p-3 sm:shadow-[8px_8px_0px_var(--color-line)]"
+        className="studio-card featured-top-line relative rounded-2xl border border-line-strong bg-card/90 p-3 backdrop-blur-sm sm:p-4"
       >
-        <span
+        {/* Subtle ambient champagne glow behind showcase */}
+        <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-1 -left-1 h-4 w-4 border-t-2 border-l-2 border-accent"
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-1 -bottom-1 h-4 w-4 border-r-2 border-b-2 border-accent"
+          className="pointer-events-none absolute -inset-x-8 -top-8 -z-10 h-40 rounded-full bg-accent-3/12 blur-3xl"
         />
 
-        {/* Project switcher tabs */}
-        <div className="mb-2.5 flex flex-wrap items-center gap-1.5">
+        {/* Browser-framed live viewport */}
+        <BrowserFrame domain={current.domain}>
+          <a
+            href={current.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group relative block aspect-[16/10] overflow-hidden bg-base-2"
+          >
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={current.title}
+                src={current.img}
+                alt={current.alt}
+                initial={{ opacity: 0, scale: 1.025 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              />
+            </AnimatePresence>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/45 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+            />
+          </a>
+        </BrowserFrame>
+
+        {/* Project selector pills */}
+        <div className="mt-3.5 grid grid-cols-3 gap-1.5">
           {items.map((item, idx) => {
             const isCurrent = idx === active
             return (
@@ -216,46 +267,39 @@ function HeroShowcase({ items }) {
                   setActive(idx)
                   setPaused(true)
                 }}
-                className={`rounded-sm px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-wider transition-colors sm:px-2.5 ${
+                className={`relative min-w-0 overflow-hidden rounded-lg border px-2 py-2 text-left transition-all duration-200 sm:px-2.5 ${
                   isCurrent
-                    ? 'bg-accent text-[#0a0a0b]'
-                    : 'border border-line bg-card-2 text-ink-muted hover:text-ink'
+                    ? 'accent-tint text-ink'
+                    : 'border-line bg-card-2/50 text-ink-muted hover:border-line-strong hover:text-ink-soft'
                 }`}
               >
-                0{idx + 1} {item.title}
+                <span className="block font-mono text-[9px] font-medium uppercase tracking-[0.16em] text-accent-3">
+                  0{idx + 1}
+                </span>
+                <span className="mt-0.5 block truncate text-[11px] font-semibold sm:text-xs">
+                  {item.title}
+                </span>
+                {isCurrent && !paused && (
+                  <motion.span
+                    key={`bar-${active}`}
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ duration: 5.2, ease: 'linear' }}
+                    className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-accent-3"
+                  />
+                )}
               </button>
             )
           })}
         </div>
 
-        {/* Live screenshot viewport */}
-        <a
-          href={current.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group relative block aspect-[16/10] overflow-hidden rounded-xl border border-line bg-base-2"
-        >
-          <AnimatePresence mode="wait">
-            <motion.img
-              key={current.title}
-              src={current.img}
-              alt={current.alt}
-              initial={{ opacity: 0, scale: 1.02 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-            />
-          </AnimatePresence>
-        </a>
-
-        {/* Caption bar */}
-        <div className="mt-3 flex items-center justify-between gap-2 px-1 py-1 sm:gap-3 sm:px-1.5">
+        {/* Active project footer bar */}
+        <div className="mt-3 flex items-center justify-between gap-3 border-t border-line pt-3 px-1">
           <div className="min-w-0">
-            <p className="truncate font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-ink-muted">
+            <p className="truncate font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
               Client Build · {current.category}
             </p>
-            <p className="mt-0.5 truncate font-display text-[15px] font-extrabold text-ink">
+            <p className="mt-0.5 truncate font-display text-sm font-bold text-ink">
               {current.title}
             </p>
           </div>
@@ -263,7 +307,7 @@ function HeroShowcase({ items }) {
             href={current.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-1 rounded-sm border border-line-strong bg-card-2 px-2.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-ink transition-colors hover:border-accent hover:bg-accent hover:text-[#0a0a0b]"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line-strong bg-card-2 px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-ink transition-all hover:border-accent-3 hover:bg-accent hover:text-[var(--accent-ink)]"
           >
             Live site
             <ArrowUpRight size={12} />
@@ -283,119 +327,152 @@ const WebDev = () => {
 
   return (
     <>
-      {/* Hero: lead with craft and proof of work before price */}
-      <section id="webdev" className="relative px-4 pt-24 pb-14 sm:px-6 sm:pt-36 sm:pb-24">
+      {/* Hero: luxury editorial framing — craft and proof first */}
+      <section id="webdev" className="relative px-4 pt-28 pb-18 sm:px-6 sm:pt-38 sm:pb-28">
         <div className="mx-auto max-w-6xl">
-          <div className="grid items-center gap-8 sm:gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
-            {/* Left copy column */}
+          <div className="grid items-center gap-10 lg:grid-cols-[1.06fr_0.94fr] lg:gap-14">
+            {/* Left editorial column */}
             <div className="min-w-0">
               <Reveal y={10}>
-                <div className="inline-flex flex-wrap items-center gap-2 rounded-md border border-line bg-card px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-ink-soft">
-                  <span className="h-2 w-2 rounded-full bg-accent" />
-                  <span>Web design &amp; development</span>
+                <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-line-strong bg-card/80 px-3 py-1.5 backdrop-blur-sm sm:gap-2.5 sm:px-3.5">
+                  <span className="relative flex h-2 w-2 shrink-0">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                  </span>
+                  <span className="font-mono text-[10px] font-medium uppercase tracking-[0.11em] text-ink-soft sm:text-[11px] sm:tracking-[0.16em]">
+                    Web Design &amp; Development · Kelowna, BC
+                  </span>
                 </div>
               </Reveal>
 
-              <Reveal delay={0.05} y={16}>
-                <h1 className="mt-5 font-display text-[clamp(1.95rem,8.2vw,4.6rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-ink sm:mt-6 sm:leading-[0.98]">
+              <Reveal delay={0.06} y={18}>
+                <h1 className="mt-6 font-display text-[clamp(2.05rem,7.8vw,4.4rem)] font-bold leading-[1.08] tracking-[-0.04em] text-ink sm:mt-7 sm:leading-[1.06]">
                   Websites for{' '}
-                  <span className="inline-block max-w-full bg-accent px-2 py-0.5 text-[#0a0a0b] sm:px-2.5">
+                  <span className="block text-accent-3 sm:inline">
                     small businesses.
                   </span>
                 </h1>
               </Reveal>
 
-              <Reveal delay={0.1} y={16}>
-                <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-soft sm:mt-6 sm:text-[19px]">
+              <Reveal delay={0.12} y={16}>
+                <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-soft sm:text-[18px] sm:leading-[1.7]">
                   Shops, studios, clinics, restaurants, trades, and professional services. Custom{' '}
-                  {BUILD_STANDARD.pages}-page websites designed, built, and launched for one fixed
-                  price, published right on this page.
+                  <span className="font-semibold text-ink">{BUILD_STANDARD.pages}-page websites</span>{' '}
+                  designed, built, and launched for one fixed price, published right on this page.
                 </p>
               </Reveal>
 
-              <Reveal delay={0.14} y={14}>
-                <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-ink-muted sm:mt-4">
+              <Reveal delay={0.16} y={14}>
+                <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink-muted">
                   You deal with me, not an account manager. You get the price in writing before I
                   start, and a reply to every message within one business day.
                 </p>
               </Reveal>
 
-              <Reveal delay={0.18} y={14}>
-                <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-3.5">
+              <Reveal delay={0.2} y={14}>
+                <div className="mt-8 flex flex-wrap items-center gap-3.5 sm:mt-9">
                   <a
                     href="#recent-work"
-                    className="btn-accent group inline-flex items-center gap-2 rounded-md px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider sm:px-6 sm:py-3.5"
+                    className="btn-accent group inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold tracking-tight"
                   >
                     See recent work
                     <ArrowUpRight
-                      size={15}
-                      className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      size={16}
+                      className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     />
                   </a>
                   <a
                     href="#pricing"
-                    className="btn-outline inline-flex items-center gap-2 rounded-md px-5 py-3 text-sm font-semibold sm:px-6 sm:py-3.5"
+                    className="btn-outline inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold tracking-tight"
                   >
-                    See pricing
+                    See fixed pricing
                   </a>
+                </div>
+              </Reveal>
+
+              {/* Subtle architectural trust strip */}
+              <Reveal delay={0.24} y={12}>
+                <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2.5 border-t border-line pt-6 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted sm:mt-9 sm:gap-x-6 sm:text-[11px] sm:tracking-[0.14em]">
+                  <span className="inline-flex items-center gap-2">
+                    <ShieldCheck size={13} className="text-accent-3" />
+                    Fixed price in writing
+                  </span>
+                  <span className="inline-flex items-center gap-2">
+                    <Clock size={13} className="text-accent-3" />
+                    1-business-day reply
+                  </span>
+                  <span className="inline-flex items-center gap-2">
+                    <User size={13} className="text-accent-3" />
+                    Direct to developer
+                  </span>
                 </div>
               </Reveal>
             </div>
 
-            {/* Right column: interactive client work showcase */}
-            <Reveal delay={0.12} y={20} className="min-w-0">
+            {/* Right column: studio browser showcase */}
+            <Reveal delay={0.14} y={22} className="min-w-0">
               <HeroShowcase items={showcaseItems} />
             </Reveal>
           </div>
         </div>
       </section>
 
-      {/* 01 Recent work: proof of craft right below the fold */}
-      <section id="recent-work" className="relative border-t border-line px-4 py-16 sm:px-6 sm:py-28">
+      {/* 01 Recent work: editorial case study showcase */}
+      <section id="recent-work" className="relative border-t border-line px-4 py-20 sm:px-6 sm:py-32">
         <div className="mx-auto max-w-6xl">
           <SectionHeading
             index="01"
-            eyebrow="Recent work"
+            eyebrow="Selected Work"
             title="Web design"
             accent="projects."
             kicker="Take a look at the sites I've shipped before you decide if the price is worth it."
           />
 
           {/* Lead featured client project */}
-          <Reveal y={18}>
-            <article className="studio-card group mb-6 grid overflow-hidden rounded-2xl border border-line bg-card hover:shadow-[6px_6px_0px_var(--hard-shadow)] lg:grid-cols-[1.25fr_1fr]">
+          <Reveal y={20}>
+            <SpotlightCard
+              as="article"
+              className="featured-top-line mb-7 grid rounded-2xl border border-line bg-card lg:grid-cols-[1.24fr_1fr]"
+            >
               <a
                 href={leadProject.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block overflow-hidden border-b border-line bg-base-2 lg:border-r lg:border-b-0"
+                className="block min-w-0 overflow-hidden border-b border-line bg-base-2 p-2.5 sm:p-4 lg:border-r lg:border-b-0"
               >
-                <ImageWithSkeleton
-                  src={leadProject.img}
-                  alt={leadProject.alt}
-                  wrapperClassName="aspect-video lg:h-full lg:aspect-auto"
-                  className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                />
+                <BrowserFrame domain={leadProject.domain} className="h-full">
+                  <ImageWithSkeleton
+                    src={leadProject.img}
+                    alt={leadProject.alt}
+                    wrapperClassName="aspect-video lg:h-full lg:aspect-auto"
+                    className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  />
+                </BrowserFrame>
               </a>
-              <div className="flex min-w-0 flex-col justify-between p-5 sm:p-9">
+              <div className="flex min-w-0 flex-col justify-between p-6 sm:p-10">
                 <div>
-                  <span className="inline-flex rounded-sm bg-accent px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#0a0a0b]">
-                    01 · Client Build
-                  </span>
-                  <h3 className="mt-4 font-display text-2xl font-extrabold tracking-[-0.025em] text-ink sm:text-3xl">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="accent-tint inline-flex rounded-full border px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-accent-3">
+                      01 · Client Build
+                    </span>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
+                      {leadProject.category}
+                    </span>
+                  </div>
+                  <h3 className="mt-5 font-display text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
                     {leadProject.title}
                   </h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">
+                  <p className="mt-3.5 text-[15px] leading-relaxed text-ink-soft">
                     {leadProject.body}
                   </p>
                 </div>
 
-                <div className="mt-7">
+                <div className="mt-8">
                   <div className="flex flex-wrap gap-1.5">
                     {leadProject.tags.map((t) => (
                       <span
                         key={t}
-                        className="rounded-sm border border-line bg-card-2 px-2.5 py-0.5 font-mono text-[11px] text-ink-muted"
+                        className="rounded-full border border-line bg-card-2 px-3 py-1 font-mono text-[11px] text-ink-muted"
                       >
                         {t}
                       </span>
@@ -405,17 +482,16 @@ const WebDev = () => {
                     href={leadProject.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-6 inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-ink transition-colors hover:text-accent-3"
+                    className="mt-7 inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:text-accent-3"
                   >
-                    View Site
-                    <ArrowUpRight
-                      size={15}
-                      className="text-accent-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    />
+                    <span>Visit live site</span>
+                    <span className="grid h-7 w-7 place-items-center rounded-full border border-line-strong bg-card-2 text-accent-3 transition-all group-hover:border-accent-3 group-hover:bg-accent group-hover:text-[var(--accent-ink)]">
+                      <ArrowUpRight size={13} />
+                    </span>
                   </a>
                 </div>
               </div>
-            </article>
+            </SpotlightCard>
           </Reveal>
 
           {/* Client builds pair (Cyan Analytics + M&B Capital) */}
@@ -438,38 +514,38 @@ const WebDev = () => {
         </div>
       </section>
 
-      {/* 02 Services: crisp 3x3 hairline grid */}
-      <section id="services" className="relative px-4 py-16 sm:px-6 sm:py-28">
+      {/* 02 Services: precision 3x3 hairline grid */}
+      <section id="services" className="relative border-t border-line px-4 py-20 sm:px-6 sm:py-32">
         <div className="mx-auto max-w-6xl">
           <SectionHeading
             index="02"
-            eyebrow="Services"
+            eyebrow="Capabilities"
             title="What I can build"
             accent="for you."
             kicker="Whatever you need built, I can help. If you can describe it, I can build it. Here's a sample of the work I take on."
           />
 
-          <Reveal y={16}>
-            <div className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+          <Reveal y={18}>
+            <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line shadow-[var(--card-shadow)] sm:grid-cols-2 lg:grid-cols-3">
               {services.map((s, i) => (
                 <div
                   key={s.title}
-                  className="group flex flex-col justify-between bg-card p-5 transition-colors duration-200 hover:bg-card-hover sm:p-7"
+                  className="group relative flex flex-col justify-between bg-card p-6 transition-colors duration-300 hover:bg-card-hover sm:p-8"
                 >
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="inline-flex rounded-sm border border-line bg-card-2 px-2 py-0.5 font-mono text-[11px] font-bold text-accent-3 tabular-nums transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-[#0a0a0b]">
+                      <span className="font-mono text-[11px] font-medium tracking-[0.14em] text-accent-3 tabular-nums">
                         {String(i + 1).padStart(2, '0')}
                       </span>
                       <ArrowUpRight
                         size={15}
-                        className="text-ink-muted opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-3 group-hover:opacity-100"
+                        className="text-ink-muted opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-3 group-hover:opacity-100"
                       />
                     </div>
-                    <h3 className="mt-5 font-display text-lg font-bold tracking-[-0.02em] text-ink">
+                    <h3 className="mt-6 font-display text-[17px] font-bold tracking-[-0.02em] text-ink">
                       {s.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-soft">{s.body}</p>
+                    <p className="mt-2.5 text-sm leading-relaxed text-ink-soft">{s.body}</p>
                   </div>
                 </div>
               ))}
@@ -479,11 +555,11 @@ const WebDev = () => {
       </section>
 
       {/* 03 Working with me: conduct promises + 5-step process */}
-      <section id="how-it-works" className="relative px-4 py-16 sm:px-6 sm:py-28">
+      <section id="how-it-works" className="relative border-t border-line px-4 py-20 sm:px-6 sm:py-32">
         <div className="mx-auto max-w-6xl">
           <SectionHeading
             index="03"
-            eyebrow="Working with me"
+            eyebrow="Working With Me"
             title="No agency"
             accent="runaround."
             kicker="You're hiring one person who answers his own phone, quotes a real number before starting, and builds the thing himself. Here's exactly how that goes."
@@ -492,64 +568,62 @@ const WebDev = () => {
           <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
             {promises.map(({ icon: Icon, title, body }, i) => (
               <Reveal key={title} delay={i * 0.06} className="h-full">
-                <div className="studio-card group flex h-full flex-col rounded-xl border border-line bg-card p-5 hover:-translate-y-1 sm:p-6">
-                  <span className="grid h-10 w-10 place-items-center rounded-md border border-line-strong bg-card-2 text-accent-3 transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-[#0a0a0b]">
-                    <Icon size={17} strokeWidth={1.9} />
+                <SpotlightCard className="flex h-full flex-col rounded-2xl border border-line bg-card p-6 hover:-translate-y-1">
+                  <span className="accent-tint grid h-11 w-11 place-items-center rounded-xl border text-accent-3 transition-colors duration-300 group-hover:bg-accent group-hover:text-[var(--accent-ink)]">
+                    <Icon size={18} strokeWidth={1.75} />
                   </span>
-                  <h3 className="mt-5 font-display text-[17px] font-bold tracking-[-0.015em] text-ink">
+                  <h3 className="mt-6 font-display text-[17px] font-bold tracking-[-0.015em] text-ink">
                     {title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-soft">{body}</p>
-                </div>
+                  <p className="mt-2.5 text-sm leading-relaxed text-ink-soft">{body}</p>
+                </SpotlightCard>
               </Reveal>
             ))}
           </div>
 
-          {/* Five steps: crisp architectural row */}
-          <div className="mt-12 rounded-2xl border border-line bg-card p-5 sm:mt-16 sm:p-10">
-            <Reveal>
-              <div className="mb-9 flex flex-col justify-between gap-4 border-b border-line pb-7 md:flex-row md:items-end">
+          {/* Five steps: refined architectural process rail */}
+          <Reveal delay={0.08}>
+            <div className="studio-card mt-12 rounded-2xl border border-line bg-card p-6 sm:mt-16 sm:p-11">
+              <div className="mb-10 flex flex-col justify-between gap-4 border-b border-line pb-8 md:flex-row md:items-end">
                 <div>
-                  <span className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-accent-3">
-                    How it works
-                  </span>
-                  <h3 className="mt-2 font-display text-2xl font-extrabold tracking-[-0.025em] text-ink sm:text-4xl">
-                    Five steps, start to finish.
+                  <EyebrowPill>The Process</EyebrowPill>
+                  <h3 className="mt-3.5 font-display text-2xl font-bold tracking-[-0.03em] text-ink sm:text-4xl">
+                    Five steps, <span className="text-accent-3">start to finish.</span>
                   </h3>
                 </div>
-                <p className="max-w-sm text-sm text-ink-muted">
+                <p className="max-w-sm text-sm leading-relaxed text-ink-muted">
                   Clear milestones, no guesswork, and nothing built until you&apos;ve approved the
                   look.
                 </p>
               </div>
-            </Reveal>
 
-            <ol className="grid gap-7 md:grid-cols-5 md:gap-5">
-              {process.map((step, i) => (
-                <Reveal as="li" key={step.title} delay={i * 0.05} className="flex flex-col">
-                  <div className="flex items-center gap-2.5">
-                    <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-sm bg-accent font-mono text-xs font-bold text-[#0a0a0b] tabular-nums">
-                      0{i + 1}
-                    </span>
-                    <span aria-hidden="true" className="h-px flex-1 bg-line" />
-                  </div>
-                  <h4 className="mt-4 font-display text-[16px] font-bold text-ink">
-                    {step.title}
-                  </h4>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-soft">{step.body}</p>
-                </Reveal>
-              ))}
-            </ol>
-          </div>
+              <ol className="grid gap-8 md:grid-cols-5 md:gap-6">
+                {process.map((step, i) => (
+                  <Reveal as="li" key={step.title} delay={i * 0.05} className="flex flex-col">
+                    <div className="flex items-center gap-3">
+                      <span className="accent-tint inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border font-mono text-[11px] font-semibold text-accent-3 tabular-nums">
+                        0{i + 1}
+                      </span>
+                      <span aria-hidden="true" className="h-px flex-1 bg-line-strong" />
+                    </div>
+                    <h4 className="mt-5 font-display text-[16px] font-bold tracking-[-0.01em] text-ink">
+                      {step.title}
+                    </h4>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-soft">{step.body}</p>
+                  </Reveal>
+                ))}
+              </ol>
+            </div>
+          </Reveal>
         </div>
       </section>
 
       {/* 04 Pricing & Ongoing Care */}
-      <section id="pricing" className="relative px-4 py-16 sm:px-6 sm:py-28">
+      <section id="pricing" className="relative border-t border-line px-4 py-20 sm:px-6 sm:py-32">
         <div className="mx-auto max-w-6xl">
           <SectionHeading
             index="04"
-            eyebrow="Pricing"
+            eyebrow="Transparent Pricing"
             title="Here's what it"
             accent="costs."
             kicker="Fixed scope, fixed price, published on this page. You'll know what you're paying before you contact me, and the number doesn't change once we start."
@@ -559,38 +633,40 @@ const WebDev = () => {
           <div className="grid gap-6 lg:grid-cols-3 lg:items-stretch">
             {BUILD_TIERS.map((tier, i) => (
               <Reveal key={tier.name} delay={i * 0.08} className="h-full min-w-0">
-                <div
-                  className={`studio-card relative flex h-full flex-col rounded-2xl border p-5 sm:p-8 ${
+                <SpotlightCard
+                  className={`flex h-full flex-col rounded-2xl border p-6 sm:p-8 ${
                     tier.featured
-                      ? 'border-accent bg-surface shadow-[4px_4px_0px_var(--hard-shadow)] sm:shadow-[6px_6px_0px_var(--hard-shadow)]'
+                      ? 'featured-top-line border-accent-3/45 bg-surface'
                       : 'border-line bg-card'
                   }`}
                 >
                   <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="font-display text-xl font-extrabold tracking-[-0.02em] text-ink">
+                    <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-ink">
                       {tier.name}
                     </h3>
-                    <span className="font-mono text-xs font-bold text-ink-muted tabular-nums">
+                    <span className="font-mono text-[11px] font-medium text-ink-muted tabular-nums">
                       0{i + 1}
                     </span>
                   </div>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-soft">{tier.tagline}</p>
+                  <p className="mt-2.5 text-sm leading-relaxed text-ink-soft">{tier.tagline}</p>
 
-                  <div className="mt-6 border-y border-line py-5">
-                    <div className="flex items-baseline gap-2">
-                      <span className="font-display text-4xl font-extrabold tracking-[-0.03em] text-ink tabular-nums sm:text-[2.75rem]">
+                  <div className="mt-7 border-y border-line py-6">
+                    <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                      <span className="font-display text-[2.15rem] font-extrabold tracking-[-0.035em] text-ink tabular-nums sm:text-[2.85rem]">
                         {formatPrice(tier.amount)}
                       </span>
-                      <span className="font-mono text-xs font-bold uppercase tracking-wider text-accent-3">
+                      <span className="font-mono text-xs font-semibold uppercase tracking-wider text-accent-3">
                         {CURRENCY} {tier.priceNote}
                       </span>
                     </div>
                   </div>
 
-                  <ul className="mt-6 flex flex-1 flex-col gap-3">
+                  <ul className="mt-6 flex flex-1 flex-col gap-3.5">
                     {tier.features.map((f) => (
-                      <li key={f} className="flex items-start gap-2.5 text-sm text-ink-soft">
-                        <Check size={15} className="mt-0.5 shrink-0 text-accent-3" />
+                      <li key={f} className="flex items-start gap-2.5 text-sm leading-snug text-ink-soft">
+                        <span className="accent-tint mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full border text-accent-3">
+                          <Check size={10} strokeWidth={2.6} />
+                        </span>
                         <span>{f}</span>
                       </li>
                     ))}
@@ -598,57 +674,66 @@ const WebDev = () => {
 
                   <a
                     href="#contact"
-                    className={`mt-8 inline-flex items-center justify-center gap-2 rounded-md px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-wider transition-all ${
+                    className={`mt-8 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold tracking-tight transition-all ${
                       tier.featured ? 'btn-accent' : 'btn-outline'
                     }`}
                   >
                     Start your project
                     <ArrowUpRight size={15} />
                   </a>
-                </div>
+                </SpotlightCard>
               </Reveal>
             ))}
           </div>
 
           {/* Ongoing care plans */}
-          <div className="mt-20 sm:mt-24">
+          <div className="mt-24 sm:mt-28">
             <Reveal>
-              <div className="mx-auto mb-10 max-w-2xl text-center">
-                <span className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-accent-3">
-                  Ongoing care
-                </span>
-                <h3 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-ink sm:text-4xl">
-                  Keep it running.
+              <div className="mx-auto mb-12 max-w-2xl text-center">
+                <EyebrowPill>Ongoing Care</EyebrowPill>
+                <h3 className="mt-4 font-display text-3xl font-bold tracking-[-0.035em] text-ink sm:text-4xl">
+                  Keep it <span className="text-accent-3">running.</span>
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink-soft sm:text-[16px]">
+                <p className="mt-3.5 text-sm leading-relaxed text-ink-soft sm:text-[16px]">
                   A launched site still needs upkeep, and things change: prices, hours, a new
                   service, new photos. Pick a plan and send them over. Cancel any time.
                 </p>
 
-                {/* Monthly / Annual display toggle */}
-                <div className="mt-7 inline-flex items-center rounded-md border border-line-strong bg-card p-1">
+                {/* Monthly / Annual sliding pill toggle */}
+                <div className="mt-7 inline-flex max-w-full items-center rounded-full border border-line-strong bg-card p-1">
                   <button
                     type="button"
                     onClick={() => setBilling('monthly')}
-                    className={`rounded-sm px-3.5 py-1.5 font-mono text-xs font-bold uppercase tracking-wider transition-colors sm:px-4 ${
-                      billing === 'monthly'
-                        ? 'bg-accent text-[#0a0a0b]'
-                        : 'text-ink-soft hover:text-ink'
+                    className={`relative rounded-full px-3.5 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider transition-colors sm:px-5 sm:text-xs ${
+                      billing === 'monthly' ? 'text-[var(--accent-ink)]' : 'text-ink-soft hover:text-ink'
                     }`}
                   >
-                    Monthly
+                    {billing === 'monthly' && (
+                      <motion.span
+                        layoutId="billing-pill"
+                        className="absolute inset-0 rounded-full bg-accent"
+                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      />
+                    )}
+                    <span className="relative z-10">Monthly</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setBilling('annual')}
-                    className={`inline-flex items-center gap-1.5 rounded-sm px-3.5 py-1.5 font-mono text-xs font-bold uppercase tracking-wider transition-colors sm:px-4 ${
-                      billing === 'annual'
-                        ? 'bg-accent text-[#0a0a0b]'
-                        : 'text-ink-soft hover:text-ink'
+                    className={`relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider transition-colors sm:px-5 sm:text-xs ${
+                      billing === 'annual' ? 'text-[var(--accent-ink)]' : 'text-ink-soft hover:text-ink'
                     }`}
                   >
-                    Annual
-                    <span className="opacity-80">−{ANNUAL_PREPAY_DISCOUNT_PCT}%</span>
+                    {billing === 'annual' && (
+                      <motion.span
+                        layoutId="billing-pill"
+                        className="absolute inset-0 rounded-full bg-accent"
+                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      />
+                    )}
+                    <span className="relative z-10">
+                      Annual <span className="opacity-75">−{ANNUAL_PREPAY_DISCOUNT_PCT}%</span>
+                    </span>
                   </button>
                 </div>
               </div>
@@ -661,62 +746,79 @@ const WebDev = () => {
                   delay={i * 0.08}
                   className={`h-full min-w-0 ${plan.recommended ? '-order-1 lg:order-none' : ''}`}
                 >
-                  <div
-                    className={`studio-card relative flex h-full flex-col rounded-2xl border p-5 sm:p-7 ${
+                  <SpotlightCard
+                    className={`flex h-full flex-col rounded-2xl border p-6 sm:p-8 ${
                       plan.recommended
-                        ? 'border-accent bg-surface shadow-[4px_4px_0px_var(--hard-shadow)] sm:shadow-[6px_6px_0px_var(--hard-shadow)]'
+                        ? 'featured-top-line border-accent-3/50 bg-surface'
                         : 'border-line bg-card'
                     }`}
                   >
-                    {plan.recommended && (
-                      <span className="absolute -top-3 left-6 rounded-sm bg-accent px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#0a0a0b]">
-                        Recommended
-                      </span>
-                    )}
-
-                    <h4 className="font-display text-xl font-extrabold tracking-[-0.02em] text-ink">
-                      {plan.name}
-                    </h4>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-soft">{plan.tagline}</p>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h4 className="font-display text-xl font-bold tracking-[-0.02em] text-ink">
+                        {plan.name}
+                      </h4>
+                      {plan.recommended && (
+                        <span className="rounded-full bg-accent px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-ink)]">
+                          Recommended
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-2.5 text-sm leading-relaxed text-ink-soft">{plan.tagline}</p>
 
                     <div className="mt-6 border-y border-line py-5">
-                      {billing === 'monthly' ? (
-                        <>
-                          <div className="flex items-baseline gap-1.5">
-                            <span className="font-display text-4xl font-extrabold tracking-[-0.03em] text-ink tabular-nums">
-                              {formatPrice(plan.amount)}
-                            </span>
-                            <span className="font-mono text-xs font-bold text-accent-3">
-                              {CURRENCY}/mo
-                            </span>
-                          </div>
-                          <p className="mt-1.5 text-xs text-ink-muted tabular-nums">
-                            or {formatPrice(annualPrice(plan.amount))} {CURRENCY} a year (pay for{' '}
-                            {ANNUAL_PREPAY_MONTHS} months, get {MONTHS_PER_YEAR})
-                          </p>
-                        </>
-                      ) : (
-                        <>
-                          <div className="flex items-baseline gap-1.5">
-                            <span className="font-display text-4xl font-extrabold tracking-[-0.03em] text-ink tabular-nums">
-                              {formatPrice(annualPrice(plan.amount))}
-                            </span>
-                            <span className="font-mono text-xs font-bold text-accent-3">
-                              {CURRENCY}/yr
-                            </span>
-                          </div>
-                          <p className="mt-1.5 text-xs text-ink-muted tabular-nums">
-                            Pay for {ANNUAL_PREPAY_MONTHS} months, get {MONTHS_PER_YEAR} (or{' '}
-                            {formatPrice(plan.amount)} {CURRENCY}/mo month to month)
-                          </p>
-                        </>
-                      )}
+                      <AnimatePresence mode="wait">
+                        {billing === 'monthly' ? (
+                          <motion.div
+                            key="monthly"
+                            initial={{ opacity: 0, y: 6 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -6 }}
+                            transition={{ duration: 0.2 }}
+                          >
+                            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                              <span className="font-display text-[2.15rem] font-extrabold tracking-[-0.035em] text-ink tabular-nums sm:text-4xl">
+                                {formatPrice(plan.amount)}
+                              </span>
+                              <span className="font-mono text-xs font-semibold text-accent-3">
+                                {CURRENCY}/mo
+                              </span>
+                            </div>
+                            <p className="mt-1.5 text-xs text-ink-muted tabular-nums">
+                              or {formatPrice(annualPrice(plan.amount))} {CURRENCY} a year (pay for{' '}
+                              {ANNUAL_PREPAY_MONTHS} months, get {MONTHS_PER_YEAR})
+                            </p>
+                          </motion.div>
+                        ) : (
+                          <motion.div
+                            key="annual"
+                            initial={{ opacity: 0, y: 6 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -6 }}
+                            transition={{ duration: 0.2 }}
+                          >
+                            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                              <span className="font-display text-[2.15rem] font-extrabold tracking-[-0.035em] text-ink tabular-nums sm:text-4xl">
+                                {formatPrice(annualPrice(plan.amount))}
+                              </span>
+                              <span className="font-mono text-xs font-semibold text-accent-3">
+                                {CURRENCY}/yr
+                              </span>
+                            </div>
+                            <p className="mt-1.5 text-xs text-ink-muted tabular-nums">
+                              Pay for {ANNUAL_PREPAY_MONTHS} months, get {MONTHS_PER_YEAR} (or{' '}
+                              {formatPrice(plan.amount)} {CURRENCY}/mo month to month)
+                            </p>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     </div>
 
                     <ul className="mt-6 flex flex-col gap-3">
                       {plan.features.map((f) => (
-                        <li key={f} className="flex items-start gap-2.5 text-sm text-ink-soft">
-                          <Check size={15} className="mt-0.5 shrink-0 text-accent-3" />
+                        <li key={f} className="flex items-start gap-2.5 text-sm leading-snug text-ink-soft">
+                          <span className="accent-tint mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full border text-accent-3">
+                            <Check size={10} strokeWidth={2.6} />
+                          </span>
                           <span>{f}</span>
                         </li>
                       ))}
@@ -725,7 +827,7 @@ const WebDev = () => {
                     <ul className="mt-5 flex flex-1 flex-col gap-2 border-t border-line pt-4">
                       {plan.excludes.map((x) => (
                         <li key={x} className="flex items-start gap-2.5 text-xs text-ink-muted">
-                          <X size={13} className="mt-0.5 shrink-0 opacity-70" />
+                          <X size={13} className="mt-0.5 shrink-0 opacity-65" />
                           <span>{x}</span>
                         </li>
                       ))}
@@ -733,21 +835,21 @@ const WebDev = () => {
 
                     <a
                       href="#contact"
-                      className={`mt-8 inline-flex items-center justify-center gap-2 rounded-md px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-wider transition-all ${
+                      className={`mt-8 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold tracking-tight transition-all ${
                         plan.recommended ? 'btn-accent' : 'btn-outline'
                       }`}
                     >
                       Get started
                       <ArrowUpRight size={15} />
                     </a>
-                  </div>
+                  </SpotlightCard>
                 </Reveal>
               ))}
             </div>
           </div>
 
           <Reveal delay={0.1}>
-            <p className="mx-auto mt-10 max-w-3xl text-center text-sm leading-relaxed text-ink-muted">
+            <p className="mx-auto mt-12 max-w-3xl text-center text-sm leading-relaxed text-ink-muted">
               All prices in {CURRENCY}. Taxes extra where applicable. Paying for a year up front
               saves {ANNUAL_PREPAY_DISCOUNT_PCT}%. Care plans are month to month otherwise. Cancel
               any time, and the site is yours either way. Not sure which fits?{' '}
@@ -763,25 +865,25 @@ const WebDev = () => {
         </div>
       </section>
 
-      {/* About blurb */}
-      <section className="relative px-4 py-14 sm:px-6 sm:py-20">
+      {/* About studio blurb */}
+      <section className="relative border-t border-line px-4 py-16 sm:px-6 sm:py-24">
         <div className="mx-auto max-w-6xl">
           <Reveal>
-            <div className="grid items-center gap-6 overflow-hidden rounded-2xl border border-line bg-card p-5 sm:gap-8 sm:p-10 md:grid-cols-[190px_1fr] md:gap-12">
+            <SpotlightCard className="grid items-center gap-8 rounded-2xl border border-line bg-card p-6 sm:p-11 md:grid-cols-[200px_1fr] md:gap-12">
               <div className="mx-auto w-44 md:mx-0 md:w-full">
-                <ImageWithSkeleton
-                  src="/aboutme.jpg"
-                  alt="Brayden Coghill, a Canadian web developer"
-                  wrapperClassName="aspect-square rounded-xl border border-line-strong"
-                  className="h-full w-full object-cover"
-                />
+                <div className="overflow-hidden rounded-2xl border border-line-strong bg-base-2 p-1.5">
+                  <ImageWithSkeleton
+                    src="/aboutme.jpg"
+                    alt="Brayden Coghill, a Canadian web developer"
+                    wrapperClassName="aspect-square rounded-xl"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
               </div>
               <div>
-                <span className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-accent-3">
-                  About me · Kelowna, BC
-                </span>
-                <h2 className="mt-2 font-display text-2xl font-extrabold tracking-[-0.025em] text-ink sm:text-3xl">
-                  Built by one person, not an agency.
+                <EyebrowPill>About Me · Kelowna, BC</EyebrowPill>
+                <h2 className="mt-4 font-display text-2xl font-bold tracking-[-0.03em] text-ink sm:text-4xl">
+                  Built by one person, <span className="text-accent-3">not an agency.</span>
                 </h2>
                 <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-soft sm:text-[16px]">
                   Hi, I&apos;m Brayden Coghill, a web developer based in Kelowna, BC. I build sites
@@ -791,7 +893,7 @@ const WebDev = () => {
                   launch.
                 </p>
               </div>
-            </div>
+            </SpotlightCard>
           </Reveal>
         </div>
       </section>
@@ -804,32 +906,37 @@ const WebDev = () => {
 
 function WorkCard({ item: w, index, compact = false }) {
   return (
-    <article className="studio-card group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card hover:shadow-[5px_5px_0px_var(--hard-shadow)]">
+    <SpotlightCard
+      as="article"
+      className="flex h-full flex-col rounded-2xl border border-line bg-card hover:-translate-y-1"
+    >
       <a
         href={w.href}
         target="_blank"
         rel="noopener noreferrer"
-        className="block overflow-hidden border-b border-line bg-base-2"
+        className="block border-b border-line bg-base-2 p-2.5 sm:p-3"
       >
-        <ImageWithSkeleton
-          src={w.img}
-          alt={w.alt}
-          wrapperClassName="aspect-video w-full"
-          className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-        />
+        <BrowserFrame domain={w.domain}>
+          <ImageWithSkeleton
+            src={w.img}
+            alt={w.alt}
+            wrapperClassName="aspect-video w-full"
+            className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          />
+        </BrowserFrame>
       </a>
 
-      <div className={`flex flex-1 flex-col ${compact ? 'p-5 sm:p-6' : 'p-5 sm:p-7'}`}>
+      <div className={`flex flex-1 flex-col ${compact ? 'p-5 sm:p-6' : 'p-6 sm:p-7'}`}>
         {/* Honest disclosure label in reading order right before title */}
         {WORK_KINDS[w.kind] && (
-          <span className="mb-3 inline-flex w-fit items-center rounded-sm border border-line-strong bg-card-2 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
+          <span className="mb-3 inline-flex w-fit items-center rounded-full border border-line-strong bg-card-2 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
             {WORK_KINDS[w.kind]}
           </span>
         )}
 
         <div className="flex items-baseline justify-between gap-4">
           <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-ink">{w.title}</h3>
-          <span className="font-mono text-xs font-bold text-ink-muted tabular-nums">
+          <span className="font-mono text-[11px] font-medium text-ink-muted tabular-nums">
             {String(index).padStart(2, '0')}
           </span>
         </div>
@@ -840,7 +947,7 @@ function WorkCard({ item: w, index, compact = false }) {
           {(compact ? w.tags.slice(0, 4) : w.tags).map((t) => (
             <span
               key={t}
-              className="rounded-sm border border-line bg-card-2 px-2 py-0.5 font-mono text-[11px] text-ink-muted"
+              className="rounded-full border border-line bg-card-2 px-2.5 py-0.5 font-mono text-[11px] text-ink-muted"
             >
               {t}
             </span>
@@ -852,7 +959,7 @@ function WorkCard({ item: w, index, compact = false }) {
             href={w.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-ink transition-colors hover:text-accent-3"
+            className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:text-accent-3"
           >
             {w.kind === 'concept' ? 'View prototype' : 'View Site'}
             <ArrowUpRight
@@ -862,7 +969,7 @@ function WorkCard({ item: w, index, compact = false }) {
           </a>
         </div>
       </div>
-    </article>
+    </SpotlightCard>
   )
 }
 

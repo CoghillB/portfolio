@@ -28,30 +28,31 @@ export const Footer = () => {
   }
 
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-base-2/40 px-4 pt-12 pb-8 sm:px-6 sm:pt-16 sm:pb-10">
+    <footer className="relative overflow-hidden border-t border-line bg-base-2/60 px-4 pt-14 pb-8 sm:px-6 sm:pt-20 sm:pb-10">
       <div className="mx-auto max-w-6xl">
-        {/* Top row */}
-        <div className="grid gap-10 pb-12 md:grid-cols-[1.3fr_1fr_auto] md:items-start">
+        {/* Top editorial grid */}
+        <div className="grid gap-10 pb-14 md:grid-cols-[1.35fr_1fr_auto] md:items-start">
           <div>
             <Link to="/" className="group inline-flex items-center gap-2.5">
-              <span className="grid h-8 w-8 place-items-center rounded-md bg-accent font-mono text-xs font-bold text-[#0a0a0b] transition-transform duration-200 group-hover:-rotate-6">
+              <span className="grid h-8 w-8 place-items-center rounded-full border border-accent-3/45 bg-card font-mono text-[11px] font-bold text-accent-3 transition-all duration-300 group-hover:border-accent-3 group-hover:bg-accent group-hover:text-[var(--accent-ink)]">
                 BC
               </span>
-              <span className="font-display text-[17px] font-extrabold tracking-[-0.03em] text-ink">
+              <span className="font-display text-[17px] font-bold tracking-[-0.03em] text-ink">
                 Coghill<span className="text-accent-3">.dev</span>
               </span>
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-soft">
               {profile.intro}
             </p>
-            <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted">
-              {profile.location} · Canada
-            </p>
+            <div className="mt-4 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              <span>{profile.location} · Canada</span>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-8 text-sm">
             <div>
-              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-ink-muted">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-ink-muted">
                 Navigation
               </p>
               <nav className="mt-4 flex flex-col gap-2.5">
@@ -68,7 +69,7 @@ export const Footer = () => {
               </nav>
             </div>
             <div>
-              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-ink-muted">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-ink-muted">
                 Elsewhere
               </p>
               <div className="mt-4 flex flex-col gap-2.5">
@@ -110,35 +111,35 @@ export const Footer = () => {
                 target={href.startsWith('mailto') ? undefined : '_blank'}
                 rel="noreferrer"
                 aria-label={label}
-                className="grid h-10 w-10 place-items-center rounded-md border border-line bg-card text-ink-soft transition-all hover:-translate-y-0.5 hover:border-accent-3 hover:bg-card-hover hover:text-ink"
+                className="grid h-10 w-10 place-items-center rounded-full border border-line bg-card text-ink-soft transition-all hover:-translate-y-0.5 hover:border-accent-3/60 hover:bg-card-hover hover:text-ink"
               >
-                <Icon size={16} />
+                <Icon size={15} />
               </a>
             ))}
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               aria-label="Back to top"
-              className="grid h-10 w-10 place-items-center rounded-md border border-line bg-card text-ink-soft transition-all hover:-translate-y-0.5 hover:border-accent-3 hover:bg-accent hover:text-[#0a0a0b]"
+              className="grid h-10 w-10 place-items-center rounded-full border border-line bg-card text-ink-soft transition-all hover:-translate-y-0.5 hover:border-accent-3 hover:bg-accent hover:text-[var(--accent-ink)]"
             >
-              <ArrowUp size={16} />
+              <ArrowUp size={15} />
             </button>
           </div>
         </div>
 
-        {/* Interactive oversized wordmark — fills cleanly on hover */}
+        {/* Monumental architectural wordmark */}
         <div
           aria-hidden="true"
-          className="overflow-hidden border-t border-line pt-6 pb-2 text-center"
+          className="overflow-hidden border-t border-line pt-7 pb-3 text-center"
         >
           <motion.span
-            initial={{ y: '30%', opacity: 0 }}
+            initial={{ y: '28%', opacity: 0 }}
             whileInView={{ y: '0%', opacity: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="text-stroke inline-block cursor-default select-none font-display text-[clamp(2.25rem,11vw,9rem)] font-extrabold leading-[0.9] tracking-[-0.04em] transition-colors duration-300 hover:text-accent-3"
+            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+            className="text-stroke inline-block cursor-default select-none font-display text-[clamp(2rem,10.2vw,8.25rem)] font-extrabold leading-[0.9] tracking-[-0.045em] transition-colors duration-500 hover:text-accent-3"
           >
-            COGHILL.DEV
+            COGHILL<span>.DEV</span>
           </motion.span>
         </div>
 
